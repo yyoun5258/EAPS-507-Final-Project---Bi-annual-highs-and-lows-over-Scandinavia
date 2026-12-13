@@ -24,10 +24,10 @@ def Temp_over_time_gif(dx,dy,d1,d2,title):
     vmin = float(d2.min())
 
     fig, axes = plt.subplots(1, 2, figsize = (11,4))
-    im1 = axes[0].pcolormesh(dx, dy, d1.isel(time=0), shading = "auto", cmap = "coolwarm", vmax = vmax, vmin = vmin)
+    im1 = axes[0].pcolormesh(dx, dy, d1.isel(time=0), shading = "auto", cmap = "bwr", vmax = vmax, vmin = vmin)
     fig.colorbar(im1, ax=axes[0], label = "Temperature (°C)")
     axes[0].set(xlabel="Longitude (°E)",ylabel="Latitude (°N)")
-    im2 = axes[1].pcolormesh(dx, dy, d2.isel(time=0), shading = "auto", cmap = "coolwarm", vmax = vmax, vmin = vmin)
+    im2 = axes[1].pcolormesh(dx, dy, d2.isel(time=0), shading = "auto", cmap = "bwr", vmax = vmax, vmin = vmin)
     fig.colorbar(im1, ax=axes[1], label = "Temperature (°C)")
     axes[1].set(xlabel="Longitude (°E)",ylabel="Latitude (°N)")
     axes[0].set_title(f"High Temperature in the Nordics, Time:{str(np.datetime64(d1.time[0].values, 'D'))}")
@@ -84,5 +84,6 @@ def Avg_temp_map(d, temp, month):
     """
     fig, ax = plt.subplots()
     scand_mean_time = d.mean(dim=["time"])
-    scand_mean_time.plot(x="lon", y="lat", cmap = "magma")
+    scand_mean_time.plot(x="lon", y="lat", cmap = "bwr")
     ax.set(xlabel="Longitude (°E)",ylabel="Latitude (°N)", title=f"Average {temp} over time in {month}. Scandinavia, 1961-2026")
+    plt.savefig(f"Average {temp} over time in {month}")
