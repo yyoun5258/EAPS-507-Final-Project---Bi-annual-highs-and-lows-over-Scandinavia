@@ -65,6 +65,24 @@ def Avg_temp_v_time(d, temp, month):
     t = d.time.dt.year.values
     a, b = np.polyfit(t, scand_mean, 1)
     scand_mean.plot(label = "Average Temperature")
-    plt.plot(t, a*t+b, label = f"Line of Best Fit {a:.3g}t + {b:.3g}")
+    plt.plot(t, a*t+b, label = f"Line of Best Fit {a:.3g}t - {-b:.3g}")
     ax.set(xlabel="Time (year)", ylabel=f"Daily {temp} Temperature (C)", title = f"Average {temp} Temperature of Scandinavia over Time in {month}")
     ax.legend(loc="lower left",fontsize=8)
+    plt.savefig(f"Average {temp} in {month}")
+
+def Avg_temp_map(d, temp, month):
+    """
+    This function maps out the average temperature of each coordinate averaged over time.
+
+    Args:
+    d: Temperature dataset, in Celsius
+    temp: High, Low, Average, etc.
+    month: Chosen month of dataset
+
+    Return:
+    Map of average temperature over time range of dataset
+    """
+    fig, ax = plt.subplots()
+    scand_mean_time = d.mean(dim=["time"])
+    scand_mean_time.plot(x="lon", y="lat", cmap = "magma")
+    ax.set(xlabel="Longitude (°E)",ylabel="Latitude (°N)", title=f"Average {temp} over time in {month}. Scandinavia, 1961-2026")
