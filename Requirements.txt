@@ -1,0 +1,9 @@
+Required Modules:
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+import xarray as xr
+import matplotlib.animation as animation
+from datetime import date
+import Scand_module as sm #This is my module found in the repository
